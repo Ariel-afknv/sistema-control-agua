@@ -1,0 +1,8 @@
+body { background: #eef4f8; }
+.barra { background: linear-gradient(90deg, #0b5c8e, #1a8fc4); }
+.tarjeta { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(11,92,142,.12); }
+.nav-pills .nav-link { color: #0b5c8e; background: #fff; border: 1px solid #cfe3f0; }
+.nav-pills .nav-link.active { background: #0b5c8e; border-color: #0b5c8e; color: #fff; }
+.table thead th { background: #e3f0f9; color: #0b5c8e; white-space: nowrap; }
+.fila-exceso { --bs-table-bg: #ffe9e7; --bs-table-hover-bg: #ffdcd9; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
