@@ -42,7 +42,7 @@ $('#btnLogin').onclick=async ()=>{
     localStorage.setItem('token', token); localStorage.setItem('usuario', JSON.stringify(usuario));
     $('#errLogin').classList.add('d-none'); $('#loginClave').value = '';
     pintarSesion();ocultarLogin();cargarVista(vistaActual);
-    alerta('Bienvenido,' + usuario.nombre);
+    alerta('Bienvenido, ' + usuario.nombre);
   } catch (e) { $('#errLogin').textContent = e.message; $('#errLogin').classList.remove('d-none'); }
 };
 
@@ -57,12 +57,12 @@ const ENT ={
     cols:[['id','ID'],['codigo','Código'],['edificio','Edificio'],['marca','Marca'],['ubicacion','Ubicación'],
     ['fecha_instalacion','Instalación'],['limite_m3','Límite m³','num']],
     campos: [{n:'edificio_id',l:'Edificio',t:'select',src:'edificios',et:'nombre'},
-    {n:'codigo',l:'Código (ej. musk-01)'},{n:'marca',l:'Marca'},{n:'ubicacion',l:'Ubicación'},
+    {n:'codigo',l:'Código (ej. mir-01)'},{n:'marca',l:'Marca'},{n:'ubicacion',l:'Ubicación'},
     {n:'fecha_instalacion',l:'Fecha de instalación',t:'date'},
     {n:'limite_m3',l:'Límite por intervalo (m³)',t:'number'}],
   },
   lecturas:{
-    titulo: 'Lecturas', singular: 'lectura',
+    titulo: 'Lecturas', singular: 'lectura', nuevo: 'Nueva',
     cols: [['id','ID'],['fecha','Fecha'],['codigo','Medidor'],['edificio','Edificio'],
            ['acumulado_m3','Acumulado m³','num'],['limite_m3','Límite m³','num'],['usuario','Registró']],
     campos: [{n:'medidor_id',l:'Medidor',t:'select',src:'medidores',et:'codigo',soloNuevo:true},
@@ -75,7 +75,7 @@ const ENT ={
 async function vistaCrud(clave) {
   const E=ENT[clave];
   const filtro =E.filtro ?`<div class="input-group input-group-sm w-auto">
-      <input id="filtroCodigo" class="form-control" placeholder="Filtrar por código (ej. musk-01)">
+      <input id="filtroCodigo" class="form-control" placeholder="Filtrar por código (ej. mir-01)">
       <button class="btn btn-outline-primary" onclick="vistaCrud('${clave}')"><i class="bi bi-search"></i></button></div>` : '';
   const codigo =E.filtro && $('#filtroCodigo') ? $('#filtroCodigo').value : '';
   const datos =await api('/' + clave + (codigo ? '?codigo=' + encodeURIComponent(codigo) : ''));
@@ -89,7 +89,7 @@ async function vistaCrud(clave) {
   $('#contenido').innerHTML = `
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
       <h5 class="mb-0">${E.titulo}</h5>${filtro}
-      ${usuario ? `<button class="btn btn-primary btn-sm" onclick="abrirForm('${clave}')"><i class="bi bi-plus-lg"></i> Nuevo ${E.singular}</button>` : '<small class="text-muted">Inicie sesión para modificar datos</small>'}
+      ${usuario ? `<button class="btn btn-primary btn-sm" onclick="abrirForm('${clave}')"><i class="bi bi-plus-lg"></i> ${E.nuevo || 'Nuevo'} ${E.singular}</button>` : '<small class="text-muted">Inicie sesión para modificar datos</small>'}
     </div>
     <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr>${head}</tr></thead>
     <tbody>${filas || '<tr><td colspan="9" class="text-muted text-center">Sin registros</td></tr>'}</tbody></table></div>`;

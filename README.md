@@ -23,5 +23,5 @@ Usuarios de prueba: `admin / admin123` (rol admin) y `operador / operador123` (r
 
 ## Estructura
 - `app.py` API REST · `config.py` configuración · `templates/` y `static/` frontend
-- `database/` scripts SQL (tablas, datos de prueba con el medidor musk-01, consultas, backup)
+- `database/` scripts SQL (tablas, datos de prueba consultas, backup)
 - `docs/` diagrama ER y capturas
