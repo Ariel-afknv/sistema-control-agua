@@ -11,7 +11,7 @@ SELECT m.codigo, l.fecha, l.acumulado_m3, l.limite_m3, u.nombre AS registrado_po
 FROM lecturas l
 JOIN medidores m ON m.id = l.medidor_id
 JOIN usuarios  u ON u.id = l.usuario_id
-WHERE m.codigo = 'musk-01'
+WHERE m.codigo = 'mir-01'
 ORDER BY l.fecha;
 
 -- 3. Consumo entre lecturas consecutivas 
@@ -55,7 +55,7 @@ JOIN lecturas ant
 GROUP BY e.id, e.nombre, DATE_FORMAT(l.fecha, '%Y-%m')
 ORDER BY mes, edificio;
 
---5B. Reporte por edificio y periodo (ej.: Mirador, noviembre)
+-- 5B. Reporte por edificio y periodo (ej.: Mirador, noviembre)
 SELECT e.nombre AS edificio, COUNT(*) AS intervalos,
        SUM(l.acumulado_m3 - ant.acumulado_m3) AS consumo_total_m3
 FROM lecturas l
